@@ -648,8 +648,7 @@ export function initialisePlanner(document: Document = window.document, baseUrl 
     article.dataset.policyFinding = "";
     article.dataset.decision = finding.decision;
     article.dataset.exception = finding.exceptionState ?? "";
-    const control =
-      SECURITY_CONTROLS.find((candidate) => candidate.id === finding.controlId) ?? undefined;
+    const control = SECURITY_CONTROLS.find((candidate) => candidate.id === finding.controlId);
     article.dataset.search =
       `${control?.name ?? finding.controlId} ${browserNames[finding.browser]} ${finding.explanation} ${finding.exceptionReason ?? ""}`.toLocaleLowerCase(
         "en-AU"

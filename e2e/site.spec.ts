@@ -1,8 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { selectedSnapshotSchema } from "../src/contracts";
 import { inspectEvidenceBundle } from "../src/evidence-bundle";
 import { evidenceIdentity, evidenceSourceContext } from "../tests/helpers";
+
+const selectedSnapshot = selectedSnapshotSchema.parse(
+  JSON.parse(readFileSync(new URL("../data/selected-bcd.json", import.meta.url), "utf8")) as unknown
+);
 
 test("renders real source provenance and makes no external request", async ({ page }) => {
   const externalRequests: string[] = [];
@@ -17,12 +23,15 @@ test("renders real source provenance and makes no external request", async ({ pa
       name: "Find the break."
     })
   ).toBeVisible();
+  await expect(page.locator(".brand")).toHaveAccessibleName(
+    "ControlCurrent home Browser security Compatibility & evidence"
+  );
   await expect(
     page.locator(".source-strip").getByText("MDN browser data", { exact: true }).locator("..")
-  ).toContainText("8.1.5");
+  ).toContainText(selectedSnapshot.bcdVersion);
   await expect(
     page.locator(".source-strip").getByText("Web feature data").locator("..")
-  ).toContainText("3.42.0");
+  ).toContainText(selectedSnapshot.webFeaturesVersion);
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute(
     "content",
     /(?:^|;)\s*connect-src 'none'(?:;|$)/u
@@ -615,7 +624,7 @@ test("reduces a multi-surface evidence bundle without exposing raw inputs @workf
     "captured 2026-07-20T09:05:00.000Z by example-ci (application_ci)"
   );
   await expect(results.locator("#bundle-source")).toContainText(
-    "analyser 5.1.0 · catalogue 2.3.0 · BCD 8.1.5"
+    `analyser 5.1.0 · catalogue 2.3.0 · BCD ${selectedSnapshot.bcdVersion}`
   );
   await expect(
     results.getByText("Supplied page list · Reviewed application route manifest")

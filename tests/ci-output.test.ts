@@ -9,6 +9,7 @@ import { selectedSnapshot } from "../src/data";
 import { evaluatePolicyProfile } from "../src/policy";
 import { comparePolicyEvaluations } from "../src/policy-comparison";
 import { markdownToMdast } from "satteri";
+import type { Nodes } from "mdast";
 
 const evaluation = evaluatePolicyProfile(
   selectedSnapshot,
@@ -62,7 +63,7 @@ describe("CI report formats", () => {
     };
     const summaryTree = markdownToMdast(renderPolicyDriftMarkdown(withSummary));
     const nodeTypes: string[] = [];
-    const visit = (node: typeof summaryTree) => {
+    const visit = (node: Nodes) => {
       nodeTypes.push(node.type);
       if ("children" in node) node.children.forEach(visit);
     };

@@ -123,7 +123,7 @@ async function resolvePinnedAddress(hostname: string, allowLoopback: boolean): P
     }
     return host;
   }
-  const answers = await lookup(host, { all: true, verbatim: true });
+  const answers = await lookup(host, { all: true, order: "verbatim" });
   if (answers.length === 0) throw new Error("Collector target DNS returned no addresses.");
   if (allowLoopback && answers.every((answer) => ["127.0.0.1", "::1"].includes(answer.address))) {
     const first = [...answers].sort((left, right) => left.address.localeCompare(right.address))[0];

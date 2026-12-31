@@ -1,4 +1,4 @@
-name: Source review
+name: Browser source refresh
 
 on:
   schedule:
@@ -9,49 +9,118 @@ permissions:
   contents: read
 
 concurrency:
-  group: source-review
-  cancel-in-progress: true
+  group: browser-source-refresh
+  cancel-in-progress: false
 
 jobs:
-  compare:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+  prepare:
+    if: github.repository == 'slicedearth/controlcurrent' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.transfer.outputs.changed }}
     steps:
-      - name: Check out repository
+      - name: Check out the exact source base
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f # v7.2.0 + dependency fixes
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-          registry-url: https://registry.npmjs.org
-
-      - name: Restore the reviewed package-manager toolchain
-        id: toolchain
-        run: node tools/bootstrap-npm.ts
-
+      - name: Install the pinned package manager
+        run: npm install --global npm@12.2.3
+      - name: Check package-manager version
+        run: test "$(npm --version)" = "12.2.3"
       - name: Install locked dependencies
         run: npm ci
+      - name: Refresh source packages and retained data
+        id: refresh
+        run: npm run source:update >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify and build
+        if: steps.refresh.outputs.changed == 'true'
+        run: npm run verify
+      - name: Audit dependencies
+        if: steps.refresh.outputs.changed == 'true'
+        run: npm audit --audit-level=high
+      - name: Verify registry signatures
+        if: steps.refresh.outputs.changed == 'true'
+        run: npm audit signatures
+      - name: Install the locked Chromium browser
+        if: steps.refresh.outputs.changed == 'true'
+        run: npm run test:e2e:install:ci
+      - name: Run browser and accessibility tests
+        if: steps.refresh.outputs.changed == 'true'
+        run: npm run test:e2e
+      - name: Package only the validated source changes
+        id: transfer
+        run: node tools/source-update-transfer.ts pack "$RUNNER_TEMP/source-update"
+      - name: Transfer validated source data
+        if: steps.transfer.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source-update-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-update
+          retention-days: 1
+          if-no-files-found: error
 
-      - name: Verify committed source selection
-        run: npm run generate:check
+  propose:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true' && vars.MAINTENANCE_APP_CLIENT_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Check out the trusted source base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up the transfer runtime
+        uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f # v7.2.0 + dependency fixes
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Download this run's validated source update
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: source-update-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-update
+      - name: Recheck the current base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: test "$(gh api repos/slicedearth/controlcurrent/git/ref/heads/main --jq .object.sha)" = "$EXPECTED_SHA"
+      - name: Restore only bounded source data
+        run: node tools/source-update-transfer.ts restore "$RUNNER_TEMP/source-update"
+      - name: Create a repository-scoped proposal token
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.MAINTENANCE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.MAINTENANCE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open or update the browser-source proposal
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
+        with:
+          token: ${{ steps.app.outputs.token }}
+          base: main
+          branch: maintenance/browser-sources
+          delete-branch: true
+          commit-message: Refresh browser source snapshots and history
+          title: Refresh browser source snapshots and history
+          body: |
+            Updates the pinned browser-source packages, selected compatibility data, change events and source history.
 
-      - name: Compare locked packages with the registry
-        id: compare_sources
-        continue-on-error: true
-        run: npm outdated @mdn/browser-compat-data web-features --json > source-review.json
-
-      - name: Summarise source review
-        if: always() && steps.toolchain.outcome == 'success'
-        run: npm run source-review:summary -- source-review.json >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Require review when an update is available
-        if: steps.compare_sources.outcome != 'success'
-        run: exit 1
-
-      - name: State read-only boundary
-        if: always()
-        run: |
-          echo "This review does not edit packages or data."
-          echo "It does not create issues, commits, pushes, deployments, or releases."
+            The preparation job ran verification, dependency audit, signature verification and browser/accessibility tests. Review the semantic preview in the source-refresh workflow summary and the resulting data diff. Pull-request checks run again for this branch. Source changes require review and are excluded from dependency auto-merge.
+          add-paths: |
+            package.json
+            package-lock.json
+            data/selected-bcd.json
+            data/change-events.json
+            data/source-history.json

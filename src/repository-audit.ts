@@ -226,3 +226,56 @@ export function auditSourceUpdateWorkflow(contents: string): void {
     throw new Error("The source update preview must not mutate a remote or publish a package.");
   }
 }
+
+export function auditDependencyMergeWorkflow(contents: string): void {
+  const merge = workflowJob(contents, "merge");
+  const required = [
+    "permissions: {}",
+    "DEPENDENCY_AUTOMERGE == 'true'",
+    "github.ref == 'refs/heads/main'",
+    "github.event.workflow_run.event == 'pull_request'",
+    "github.event.workflow_run.actor.login == 'dependabot[bot]'",
+    "github.event.workflow_run.head_repository.full_name == github.repository",
+    "ref: ${{ github.sha }}",
+    "persist-credentials: false",
+    "tools/dependabot-merge.ts",
+    "default: true",
+    "permission-contents: write",
+    "steps.app.outputs.token || github.token"
+  ];
+  if (
+    required.some((part) => !contents.includes(part)) ||
+    /^\s+(?:contents|pull-requests):\s*write\s*$/mu.test(merge) ||
+    /\bnpm\s+(?:ci|install|run)\b/u.test(merge) ||
+    /ref:\s*\$\{\{\s*github.event\./u.test(merge)
+  ) {
+    throw new Error(
+      "Dependency auto-merge must run trusted metadata-only policy with explicit opt-in and scoped app credentials."
+    );
+  }
+}
+
+export function auditSourceRefreshWorkflow(contents: string): void {
+  const prepare = workflowJob(contents, "prepare"),
+    propose = workflowJob(contents, "propose");
+  if (
+    !contents.includes("permissions:\n  contents: read") ||
+    /secrets\.|(?:contents|pull-requests|pages|id-token):\s*write/u.test(prepare) ||
+    !prepare.includes("npm run source:update") ||
+    !prepare.includes("npm run verify") ||
+    !prepare.includes("npm audit --audit-level=high") ||
+    !prepare.includes("npm audit signatures") ||
+    !prepare.includes("npm run test:e2e") ||
+    !prepare.includes("source-update-transfer.ts pack") ||
+    !propose.includes("needs: prepare") ||
+    !propose.includes("ref: ${{ github.sha }}") ||
+    !propose.includes("source-update-transfer.ts restore") ||
+    !propose.includes("branch: maintenance/browser-sources") ||
+    !propose.includes("source-update-${{ github.run_id }}-${{ github.run_attempt }}") ||
+    /\bnpm\s+(?:ci|install|run)\b/u.test(propose)
+  ) {
+    throw new Error(
+      "Source refresh must separate read-only verification from bounded data-only PR publication."
+    );
+  }
+}

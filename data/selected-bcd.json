@@ -1,6 +1,6 @@
 {
-  "bcdTimestamp": "2026-10-08T12:46:21.707Z",
-  "bcdVersion": "8.1.5",
+  "bcdTimestamp": "2026-12-17T13:17:50.108Z",
+  "bcdVersion": "8.1.14",
   "browsers": {
     "chrome": {
       "id": "chrome",
@@ -773,22 +773,42 @@
         },
         {
           "releaseDate": "2026-10-06",
-          "status": "current",
+          "status": "retired",
           "version": "155"
         },
         {
           "releaseDate": "2026-10-20",
-          "status": "beta",
+          "status": "retired",
           "version": "156"
         },
         {
           "releaseDate": "2026-11-03",
-          "status": "nightly",
+          "status": "retired",
           "version": "157"
         },
         {
-          "status": "planned",
+          "releaseDate": "2026-11-17",
+          "status": "retired",
           "version": "158"
+        },
+        {
+          "releaseDate": "2026-12-08",
+          "status": "current",
+          "version": "159"
+        },
+        {
+          "releaseDate": "2027-01-05",
+          "status": "beta",
+          "version": "160"
+        },
+        {
+          "releaseDate": "2027-01-19",
+          "status": "nightly",
+          "version": "161"
+        },
+        {
+          "status": "planned",
+          "version": "162"
         }
       ]
     },
@@ -1448,22 +1468,42 @@
         },
         {
           "releaseDate": "2026-10-06",
-          "status": "current",
+          "status": "retired",
           "version": "155"
         },
         {
           "releaseDate": "2026-10-20",
-          "status": "beta",
+          "status": "retired",
           "version": "156"
         },
         {
           "releaseDate": "2026-11-03",
-          "status": "nightly",
+          "status": "retired",
           "version": "157"
         },
         {
-          "status": "planned",
+          "releaseDate": "2026-11-17",
+          "status": "retired",
           "version": "158"
+        },
+        {
+          "releaseDate": "2026-12-08",
+          "status": "current",
+          "version": "159"
+        },
+        {
+          "releaseDate": "2027-01-05",
+          "status": "beta",
+          "version": "160"
+        },
+        {
+          "releaseDate": "2027-01-19",
+          "status": "nightly",
+          "version": "161"
+        },
+        {
+          "status": "planned",
+          "version": "162"
         }
       ],
       "upstream": "chrome"
@@ -1879,23 +1919,48 @@
         },
         {
           "releaseDate": "2026-09-24",
-          "status": "current",
+          "status": "retired",
           "version": "154"
         },
         {
           "releaseDate": "2026-10-08",
-          "status": "beta",
+          "status": "retired",
           "version": "155"
         },
         {
           "releaseDate": "2026-10-22",
-          "status": "nightly",
+          "status": "retired",
           "version": "156"
         },
         {
           "releaseDate": "2026-11-05",
-          "status": "planned",
+          "status": "retired",
           "version": "157"
+        },
+        {
+          "releaseDate": "2026-11-19",
+          "status": "retired",
+          "version": "158"
+        },
+        {
+          "releaseDate": "2026-12-10",
+          "status": "current",
+          "version": "159"
+        },
+        {
+          "releaseDate": "2027-01-07",
+          "status": "beta",
+          "version": "160"
+        },
+        {
+          "releaseDate": "2027-01-21",
+          "status": "nightly",
+          "version": "161"
+        },
+        {
+          "releaseDate": "2027-02-04",
+          "status": "planned",
+          "version": "162"
         }
       ],
       "upstream": "chrome"
@@ -2701,23 +2766,48 @@
         },
         {
           "releaseDate": "2026-09-29",
-          "status": "current",
+          "status": "retired",
           "version": "157"
         },
         {
           "releaseDate": "2026-10-13",
-          "status": "beta",
+          "status": "retired",
           "version": "158"
         },
         {
           "releaseDate": "2026-10-27",
-          "status": "nightly",
+          "status": "retired",
           "version": "159"
         },
         {
           "releaseDate": "2026-11-10",
-          "status": "planned",
+          "status": "retired",
           "version": "160"
+        },
+        {
+          "releaseDate": "2026-11-24",
+          "status": "retired",
+          "version": "161"
+        },
+        {
+          "releaseDate": "2026-12-08",
+          "status": "current",
+          "version": "162"
+        },
+        {
+          "releaseDate": "2027-01-12",
+          "status": "beta",
+          "version": "163"
+        },
+        {
+          "releaseDate": "2027-01-26",
+          "status": "nightly",
+          "version": "164"
+        },
+        {
+          "releaseDate": "2027-02-09",
+          "status": "planned",
+          "version": "165"
         }
       ]
     },
@@ -3427,23 +3517,48 @@
         },
         {
           "releaseDate": "2026-09-29",
-          "status": "current",
+          "status": "retired",
           "version": "157"
         },
         {
           "releaseDate": "2026-10-13",
-          "status": "beta",
+          "status": "retired",
           "version": "158"
         },
         {
           "releaseDate": "2026-10-27",
-          "status": "nightly",
+          "status": "retired",
           "version": "159"
         },
         {
           "releaseDate": "2026-11-10",
-          "status": "planned",
+          "status": "retired",
           "version": "160"
+        },
+        {
+          "releaseDate": "2026-11-24",
+          "status": "retired",
+          "version": "161"
+        },
+        {
+          "releaseDate": "2026-12-08",
+          "status": "current",
+          "version": "162"
+        },
+        {
+          "releaseDate": "2027-01-12",
+          "status": "beta",
+          "version": "163"
+        },
+        {
+          "releaseDate": "2027-01-26",
+          "status": "nightly",
+          "version": "164"
+        },
+        {
+          "releaseDate": "2027-02-09",
+          "status": "planned",
+          "version": "165"
         }
       ],
       "upstream": "firefox"
@@ -3754,12 +3869,27 @@
         },
         {
           "releaseDate": "2026-09-14",
-          "status": "current",
+          "status": "retired",
           "version": "27"
         },
         {
-          "status": "beta",
+          "releaseDate": "2026-10-23",
+          "status": "retired",
+          "version": "27.1"
+        },
+        {
+          "releaseDate": "2026-10-26",
+          "status": "retired",
           "version": "27.2"
+        },
+        {
+          "releaseDate": "2026-12-14",
+          "status": "current",
+          "version": "27.3"
+        },
+        {
+          "status": "beta",
+          "version": "27.4"
         }
       ]
     },
@@ -4054,12 +4184,27 @@
         },
         {
           "releaseDate": "2026-09-14",
-          "status": "current",
+          "status": "retired",
           "version": "27"
         },
         {
-          "status": "beta",
+          "releaseDate": "2026-10-23",
+          "status": "retired",
+          "version": "27.1"
+        },
+        {
+          "releaseDate": "2026-10-26",
+          "status": "retired",
           "version": "27.2"
+        },
+        {
+          "releaseDate": "2026-12-14",
+          "status": "current",
+          "version": "27.3"
+        },
+        {
+          "status": "beta",
+          "version": "27.4"
         }
       ],
       "upstream": "safari"
@@ -4325,8 +4470,13 @@
         },
         {
           "releaseDate": "2026-05-11",
-          "status": "current",
+          "status": "retired",
           "version": "30.0"
+        },
+        {
+          "releaseDate": "2026-09-23",
+          "status": "current",
+          "version": "31.0"
         }
       ],
       "upstream": "chrome_android"
@@ -4962,22 +5112,42 @@
         },
         {
           "releaseDate": "2026-10-06",
-          "status": "current",
+          "status": "retired",
           "version": "155"
         },
         {
           "releaseDate": "2026-10-20",
-          "status": "beta",
+          "status": "retired",
           "version": "156"
         },
         {
           "releaseDate": "2026-11-03",
-          "status": "nightly",
+          "status": "retired",
           "version": "157"
         },
         {
-          "status": "planned",
+          "releaseDate": "2026-11-17",
+          "status": "retired",
           "version": "158"
+        },
+        {
+          "releaseDate": "2026-12-08",
+          "status": "current",
+          "version": "159"
+        },
+        {
+          "releaseDate": "2027-01-05",
+          "status": "beta",
+          "version": "160"
+        },
+        {
+          "releaseDate": "2027-01-19",
+          "status": "nightly",
+          "version": "161"
+        },
+        {
+          "status": "planned",
+          "version": "162"
         }
       ],
       "upstream": "chrome_android"
@@ -5949,10 +6119,8 @@
       "baseline": [
         {
           "featureId": "clear-site-data",
-          "highDate": "2026-03-18",
-          "lowDate": "2023-09-18",
           "name": "Clearing site data",
-          "status": "high"
+          "status": false
         }
       ],
       "description": "<code>&quot;cookies&quot;</code>",
@@ -5993,11 +6161,15 @@
         ],
         "safari": [
           {
+            "notes": "The <code>Clear-Site-Data: \"cookies\"</code> header does not delete cookies set with a <code>Domain</code> attribute. See <a href=\"https://webkit.org/b/325085\">bug 325085</a>.",
+            "partial_implementation": true,
             "version_added": "17"
           }
         ],
         "safari_ios": [
           {
+            "notes": "The <code>Clear-Site-Data: \"cookies\"</code> header does not delete cookies set with a <code>Domain</code> attribute. See <a href=\"https://webkit.org/b/325085\">bug 325085</a>.",
+            "partial_implementation": true,
             "version_added": "17"
           }
         ],
@@ -6910,8 +7082,9 @@
       "baseline": [
         {
           "featureId": "reporting-integrity-violations",
+          "lowDate": "2026-03-24",
           "name": "Integrity violation reports",
-          "status": false
+          "status": "low"
         }
       ],
       "mdnUrl": "https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Integrity-Policy",
@@ -6943,16 +7116,26 @@
         ],
         "firefox": [
           {
+            "version_added": "149"
+          },
+          {
             "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
             "partial_implementation": true,
-            "version_added": "145"
+            "version_added": "145",
+            "version_last": "148",
+            "version_removed": "149"
           }
         ],
         "firefox_android": [
           {
+            "version_added": "149"
+          },
+          {
             "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
             "partial_implementation": true,
-            "version_added": "145"
+            "version_added": "145",
+            "version_last": "148",
+            "version_removed": "149"
           }
         ],
         "safari": [
@@ -6981,8 +7164,9 @@
       "baseline": [
         {
           "featureId": "reporting-integrity-violations",
+          "lowDate": "2026-03-24",
           "name": "Integrity violation reports",
-          "status": false
+          "status": "low"
         }
       ],
       "mdnUrl": "https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Integrity-Policy-Report-Only",
@@ -7014,16 +7198,26 @@
         ],
         "firefox": [
           {
+            "version_added": "149"
+          },
+          {
             "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
             "partial_implementation": true,
-            "version_added": "145"
+            "version_added": "145",
+            "version_last": "148",
+            "version_removed": "149"
           }
         ],
         "firefox_android": [
           {
+            "version_added": "149"
+          },
+          {
             "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
             "partial_implementation": true,
-            "version_added": "145"
+            "version_added": "145",
+            "version_last": "148",
+            "version_removed": "149"
           }
         ],
         "safari": [
@@ -7062,16 +7256,19 @@
       "support": {
         "chrome": [
           {
+            "notes": "Since Chrome 115, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
             "version_added": "90"
           }
         ],
         "chrome_android": [
           {
+            "notes": "Since Chrome Android 115, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
             "version_added": "90"
           }
         ],
         "edge": [
           {
+            "notes": "Since Edge 115, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
             "version_added": "90"
           }
         ],
@@ -7087,21 +7284,23 @@
         ],
         "safari": [
           {
-            "version_added": "preview"
+            "version_added": "27.3"
           }
         ],
         "safari_ios": [
           {
-            "version_added": false
+            "version_added": "27.3"
           }
         ],
         "samsunginternet_android": [
           {
+            "notes": "Since Samsung Browser 23.0, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
             "version_added": "15.0"
           }
         ],
         "webview_android": [
           {
+            "notes": "Since WebView Android 115, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
             "version_added": "90"
           }
         ]
@@ -8242,7 +8441,7 @@
       }
     }
   },
-  "schemaFingerprint": "40f79e0b62093f8aec75a0f6e647bccdc51576157c45ceae6fd12d92d2f6b585",
+  "schemaFingerprint": "1ae3d1fe98e541b114f96a7152df1c7ba397f3bfc6d650b3edf9340d506466a2",
   "schemaVersion": 2,
-  "webFeaturesVersion": "3.42.0"
+  "webFeaturesVersion": "3.51.0"
 }

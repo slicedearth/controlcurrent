@@ -4192,5 +4192,896 @@
     "sourceTimestamp": "2026-10-08T12:46:21.707Z",
     "summary": "The selected BCD path http.headers.Clear-Site-Data.storage was added.",
     "type": "selected_path_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-21",
+      "status": "nightly",
+      "version": "161"
+    },
+    "browser": "edge",
+    "id": "0460824b7a639196b2c431be",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Edge 161 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-10-23",
+      "status": "retired",
+      "version": "27.1"
+    },
+    "browser": "safari",
+    "id": "0cfa4789dc83c3c8080117ff",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Safari 27.1 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-02-09",
+      "status": "planned",
+      "version": "165"
+    },
+    "browser": "firefox_android",
+    "id": "12a23f002e97012ece5fb293",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox for Android 165 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "notes": "Since Samsung Browser 23.0, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
+      "version_added": "15.0"
+    },
+    "before": {
+      "version_added": "15.0"
+    },
+    "browser": "samsunginternet_android",
+    "id": "151b5f62becb4dfe73d1a988",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Origin-Agent-Cluster",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Origin-Agent-Cluster changed for samsunginternet_android: {\"version_added\":\"15.0\"} to {\"version_added\":\"15.0\",\"notes\":\"Since Samsung Browser 23.0, the default value of this header changed from <code>?0</….",
+    "type": "note_changed"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-02-04",
+      "status": "planned",
+      "version": "162"
+    },
+    "browser": "edge",
+    "id": "16e82294c2e88787d2adbef0",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Edge 162 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-11-24",
+      "status": "retired",
+      "version": "161"
+    },
+    "browser": "firefox_android",
+    "id": "20923d097f6636f3317da73c",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox for Android 161 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "notes": "Since WebView Android 115, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
+      "version_added": "90"
+    },
+    "before": {
+      "version_added": "90"
+    },
+    "browser": "webview_android",
+    "id": "242fa3b7f14acc29f056bd48",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Origin-Agent-Cluster",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Origin-Agent-Cluster changed for webview_android: {\"version_added\":\"90\"} to {\"version_added\":\"90\",\"notes\":\"Since WebView Android 115, the default value of this header changed from <code>?0</cod….",
+    "type": "note_changed"
+  },
+  {
+    "after": {
+      "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
+      "partial_implementation": true,
+      "version_added": "145",
+      "version_last": "148",
+      "version_removed": "149"
+    },
+    "browser": "firefox_android",
+    "id": "2488455472ccfc74bb2f37e2",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy-Report-Only",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Integrity-Policy-Report-Only changed for firefox_android: not recorded to {\"version_added\":\"145\",\"version_removed\":\"149\",\"version_last\":\"148\",\"partial_implementation\":true,\"notes\":\"Reporting ….",
+    "type": "partial_support_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-05",
+      "status": "beta",
+      "version": "160"
+    },
+    "browser": "chrome_android",
+    "id": "268dce71faecec061a4549c9",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Chrome Android 160 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "notes": "The <code>Clear-Site-Data: \"cookies\"</code> header does not delete cookies set with a <code>Domain</code> attribute. See <a href=\"https://webkit.org/b/325085\">bug 325085</a>.",
+      "partial_implementation": true,
+      "version_added": "17"
+    },
+    "before": {
+      "version_added": "17"
+    },
+    "browser": "safari_ios",
+    "id": "2a71ad365a40234b391b7838",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Clear-Site-Data.cookies",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Clear-Site-Data.cookies changed for safari_ios: {\"version_added\":\"17\"} to {\"version_added\":\"17\",\"partial_implementation\":true,\"notes\":\"The <code>Clear-Site-Data: \\\"cookies\\\"</code> header doe….",
+    "type": "partial_support_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-02-09",
+      "status": "planned",
+      "version": "165"
+    },
+    "browser": "firefox",
+    "id": "30330ebc7f07822ba519a8f0",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox 165 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "notes": "The <code>Clear-Site-Data: \"cookies\"</code> header does not delete cookies set with a <code>Domain</code> attribute. See <a href=\"https://webkit.org/b/325085\">bug 325085</a>.",
+      "partial_implementation": true,
+      "version_added": "17"
+    },
+    "before": {
+      "version_added": "17"
+    },
+    "browser": "safari",
+    "id": "349a5a79ef10b26056d3dcc6",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Clear-Site-Data.cookies",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Clear-Site-Data.cookies changed for safari: {\"version_added\":\"17\"} to {\"version_added\":\"17\",\"partial_implementation\":true,\"notes\":\"The <code>Clear-Site-Data: \\\"cookies\\\"</code> header doe….",
+    "type": "partial_support_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-12-08",
+      "status": "current",
+      "version": "159"
+    },
+    "browser": "chrome",
+    "id": "35336cdf4aa5fb47e554bf97",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Chrome 159 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "version_added": "149"
+    },
+    "before": {
+      "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
+      "partial_implementation": true,
+      "version_added": "145"
+    },
+    "browser": "firefox_android",
+    "id": "3649dfd0cbe5f64daa5b727b",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Integrity-Policy changed for firefox_android: {\"version_added\":\"145\",\"partial_implementation\":true,\"notes\":\"Reporting <code>endpoints</code> are ignored (violation… to {\"version_added\":\"149\"}.",
+    "type": "partial_support_removed"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-19",
+      "status": "nightly",
+      "version": "161"
+    },
+    "browser": "webview_android",
+    "id": "3af65a2cf4c8f31e5c4d0ae8",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "WebView Android 161 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-12",
+      "status": "beta",
+      "version": "163"
+    },
+    "browser": "firefox",
+    "id": "47cec2bc623d8f1bd0a82284",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox 163 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "status": "beta",
+      "version": "27.4"
+    },
+    "browser": "safari_ios",
+    "id": "4921f02c4f615ba228b7f313",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Safari on iOS 27.4 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-05",
+      "status": "beta",
+      "version": "160"
+    },
+    "browser": "chrome",
+    "id": "552fa035d9db142ab237591e",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Chrome 160 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-05",
+      "status": "beta",
+      "version": "160"
+    },
+    "browser": "webview_android",
+    "id": "5c47c96c6472b03606380b5e",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "WebView Android 160 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
+      "partial_implementation": true,
+      "version_added": "145",
+      "version_last": "148",
+      "version_removed": "149"
+    },
+    "browser": "firefox_android",
+    "id": "5ff1b5b900a25f2b4284691a",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Integrity-Policy changed for firefox_android: not recorded to {\"version_added\":\"145\",\"version_removed\":\"149\",\"version_last\":\"148\",\"partial_implementation\":true,\"notes\":\"Reporting ….",
+    "type": "partial_support_added"
+  },
+  {
+    "after": {
+      "version_added": "27.3"
+    },
+    "before": {
+      "version_added": "preview"
+    },
+    "browser": "safari",
+    "id": "6fc8e7028c7e7a5e81b3de90",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Origin-Agent-Cluster",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Origin-Agent-Cluster changed for safari: {\"version_added\":\"preview\"} to {\"version_added\":\"27.3\"}.",
+    "type": "support_version_corrected"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-12-08",
+      "status": "current",
+      "version": "162"
+    },
+    "browser": "firefox_android",
+    "id": "70126ec70e8ca40b4a89774e",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox for Android 162 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "version_added": "27.3"
+    },
+    "before": {
+      "version_added": false
+    },
+    "browser": "safari_ios",
+    "id": "70eff1cc64e6e29755ed98a3",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Origin-Agent-Cluster",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Origin-Agent-Cluster changed for safari_ios: {\"version_added\":false} to {\"version_added\":\"27.3\"}.",
+    "type": "support_version_added"
+  },
+  {
+    "after": {
+      "status": "planned",
+      "version": "162"
+    },
+    "browser": "chrome",
+    "id": "73a62f4e3664b0d31b52349d",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Chrome 162 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "status": "planned",
+      "version": "162"
+    },
+    "browser": "webview_android",
+    "id": "75969f62cf82e3a17ffb2a1c",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "WebView Android 162 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-19",
+      "status": "nightly",
+      "version": "161"
+    },
+    "browser": "chrome_android",
+    "id": "75aa3d271a01d194bea9c3a2",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Chrome Android 161 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-11-24",
+      "status": "retired",
+      "version": "161"
+    },
+    "browser": "firefox",
+    "id": "7ae6a202a148c4e661ebf83f",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox 161 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "notes": "Since Chrome 115, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
+      "version_added": "90"
+    },
+    "before": {
+      "version_added": "90"
+    },
+    "browser": "chrome",
+    "id": "7da87bfb4bdb8ccf117b8872",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Origin-Agent-Cluster",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Origin-Agent-Cluster changed for chrome: {\"version_added\":\"90\"} to {\"version_added\":\"90\",\"notes\":\"Since Chrome 115, the default value of this header changed from <code>?0</code> to <co….",
+    "type": "note_changed"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-12-08",
+      "status": "current",
+      "version": "159"
+    },
+    "browser": "chrome_android",
+    "id": "7ec1f127bc79188c4b4a86c1",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Chrome Android 159 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "notes": "Since Chrome Android 115, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
+      "version_added": "90"
+    },
+    "before": {
+      "version_added": "90"
+    },
+    "browser": "chrome_android",
+    "id": "811f4ec0c31005b9ad08f93a",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Origin-Agent-Cluster",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Origin-Agent-Cluster changed for chrome_android: {\"version_added\":\"90\"} to {\"version_added\":\"90\",\"notes\":\"Since Chrome Android 115, the default value of this header changed from <code>?0</code….",
+    "type": "note_changed"
+  },
+  {
+    "after": {
+      "version_added": "149"
+    },
+    "before": {
+      "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
+      "partial_implementation": true,
+      "version_added": "145"
+    },
+    "browser": "firefox",
+    "id": "88f39bd9fee42ecec9b8201d",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Integrity-Policy changed for firefox: {\"version_added\":\"145\",\"partial_implementation\":true,\"notes\":\"Reporting <code>endpoints</code> are ignored (violation… to {\"version_added\":\"149\"}.",
+    "type": "partial_support_removed"
+  },
+  {
+    "after": {
+      "notes": "Since Edge 115, the default value of this header changed from <code>?0</code> to <code>?1</code>.",
+      "version_added": "90"
+    },
+    "before": {
+      "version_added": "90"
+    },
+    "browser": "edge",
+    "id": "89bfdfe2cc1963ea79afc10b",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Origin-Agent-Cluster",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Origin-Agent-Cluster changed for edge: {\"version_added\":\"90\"} to {\"version_added\":\"90\",\"notes\":\"Since Edge 115, the default value of this header changed from <code>?0</code> to <code….",
+    "type": "note_changed"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-12-14",
+      "status": "current",
+      "version": "27.3"
+    },
+    "browser": "safari_ios",
+    "id": "92ee0caea1aa5e6ff35a9684",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Safari on iOS 27.3 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "version_added": "149"
+    },
+    "before": {
+      "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
+      "partial_implementation": true,
+      "version_added": "145"
+    },
+    "browser": "firefox_android",
+    "id": "9364c311da9431a4045b1d94",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy-Report-Only",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Integrity-Policy-Report-Only changed for firefox_android: {\"version_added\":\"145\",\"partial_implementation\":true,\"notes\":\"Reporting <code>endpoints</code> are ignored (violation… to {\"version_added\":\"149\"}.",
+    "type": "partial_support_removed"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-12",
+      "status": "beta",
+      "version": "163"
+    },
+    "browser": "firefox_android",
+    "id": "9999e6e118f31ab35b14d9e4",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox for Android 163 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-26",
+      "status": "nightly",
+      "version": "164"
+    },
+    "browser": "firefox",
+    "id": "9ab9159c34bae9294df86c20",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox 164 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-10-23",
+      "status": "retired",
+      "version": "27.1"
+    },
+    "browser": "safari_ios",
+    "id": "9ccb1ee9433d4c7cb13cdee5",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Safari on iOS 27.1 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "version_added": "149"
+    },
+    "before": {
+      "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
+      "partial_implementation": true,
+      "version_added": "145"
+    },
+    "browser": "firefox",
+    "id": "a4efe86507011b75513548d6",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy-Report-Only",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Integrity-Policy-Report-Only changed for firefox: {\"version_added\":\"145\",\"partial_implementation\":true,\"notes\":\"Reporting <code>endpoints</code> are ignored (violation… to {\"version_added\":\"149\"}.",
+    "type": "partial_support_removed"
+  },
+  {
+    "after": {
+      "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
+      "partial_implementation": true,
+      "version_added": "145",
+      "version_last": "148",
+      "version_removed": "149"
+    },
+    "browser": "firefox",
+    "id": "bb7110a85e4c29d732548af2",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Integrity-Policy changed for firefox: not recorded to {\"version_added\":\"145\",\"version_removed\":\"149\",\"version_last\":\"148\",\"partial_implementation\":true,\"notes\":\"Reporting ….",
+    "type": "partial_support_added"
+  },
+  {
+    "after": {
+      "status": "planned",
+      "version": "162"
+    },
+    "browser": "chrome_android",
+    "id": "c379bf31be4ae849e86ae8a9",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Chrome Android 162 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "status": "beta",
+      "version": "27.4"
+    },
+    "browser": "safari",
+    "id": "c86e9200bbec4eeb98b3b3a4",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Safari 27.4 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-11-19",
+      "status": "retired",
+      "version": "158"
+    },
+    "browser": "edge",
+    "id": "d3cd1b77d84e58565172d947",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Edge 158 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-19",
+      "status": "nightly",
+      "version": "161"
+    },
+    "browser": "chrome",
+    "id": "d579ca4309f6a2b415fb49e6",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Chrome 161 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-09-23",
+      "status": "current",
+      "version": "31.0"
+    },
+    "browser": "samsunginternet_android",
+    "id": "da1ea7861edb6d4c514ea51e",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Samsung Browser 31.0 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-26",
+      "status": "nightly",
+      "version": "164"
+    },
+    "browser": "firefox_android",
+    "id": "db5bda9f17fac0b403fd0c63",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox for Android 164 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-12-10",
+      "status": "current",
+      "version": "159"
+    },
+    "browser": "edge",
+    "id": "dfe26c4befa2a77060210417",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Edge 159 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": [
+      {
+        "featureId": "clear-site-data",
+        "name": "Clearing site data",
+        "status": false
+      }
+    ],
+    "before": [
+      {
+        "featureId": "clear-site-data",
+        "highDate": "2026-03-18",
+        "lowDate": "2023-09-18",
+        "name": "Clearing site data",
+        "status": "high"
+      }
+    ],
+    "id": "e5f0bc84126386f6cc5582d5",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Clear-Site-Data.cookies",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "WebDX Baseline metadata changed for http.headers.Clear-Site-Data.cookies.",
+    "type": "baseline_metadata_changed"
+  },
+  {
+    "after": [
+      {
+        "featureId": "reporting-integrity-violations",
+        "lowDate": "2026-03-24",
+        "name": "Integrity violation reports",
+        "status": "low"
+      }
+    ],
+    "before": [
+      {
+        "featureId": "reporting-integrity-violations",
+        "name": "Integrity violation reports",
+        "status": false
+      }
+    ],
+    "id": "ea098a76e134a1474b6bd5c8",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy-Report-Only",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "WebDX Baseline metadata changed for http.headers.Integrity-Policy-Report-Only.",
+    "type": "baseline_metadata_changed"
+  },
+  {
+    "after": [
+      {
+        "featureId": "reporting-integrity-violations",
+        "lowDate": "2026-03-24",
+        "name": "Integrity violation reports",
+        "status": "low"
+      }
+    ],
+    "before": [
+      {
+        "featureId": "reporting-integrity-violations",
+        "name": "Integrity violation reports",
+        "status": false
+      }
+    ],
+    "id": "ee91248c32a35cf6e89327ef",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "WebDX Baseline metadata changed for http.headers.Integrity-Policy.",
+    "type": "baseline_metadata_changed"
+  },
+  {
+    "after": {
+      "releaseDate": "2027-01-07",
+      "status": "beta",
+      "version": "160"
+    },
+    "browser": "edge",
+    "id": "efce62fb158db69b0e652896",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Edge 160 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "notes": "Reporting <code>endpoints</code> are ignored (violations are logged to console).",
+      "partial_implementation": true,
+      "version_added": "145",
+      "version_last": "148",
+      "version_removed": "149"
+    },
+    "browser": "firefox",
+    "id": "f5455f0390f453c0f9079394",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "path": "http.headers.Integrity-Policy-Report-Only",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "http.headers.Integrity-Policy-Report-Only changed for firefox: not recorded to {\"version_added\":\"145\",\"version_removed\":\"149\",\"version_last\":\"148\",\"partial_implementation\":true,\"notes\":\"Reporting ….",
+    "type": "partial_support_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-12-08",
+      "status": "current",
+      "version": "159"
+    },
+    "browser": "webview_android",
+    "id": "f67aabd55a1100e34e97e272",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "WebView Android 159 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-12-14",
+      "status": "current",
+      "version": "27.3"
+    },
+    "browser": "safari",
+    "id": "f91ff7c30b6661db724004c0",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Safari 27.3 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
+  },
+  {
+    "after": {
+      "releaseDate": "2026-12-08",
+      "status": "current",
+      "version": "162"
+    },
+    "browser": "firefox",
+    "id": "fd8d8835ecd78a4f667600b5",
+    "observedInBcdVersion": "8.1.14",
+    "observedInWebFeaturesVersion": "3.51.0",
+    "schemaVersion": 1,
+    "sourceTimestamp": "2026-12-17T13:17:50.108Z",
+    "summary": "Firefox 162 was added to the selected BCD release metadata.",
+    "type": "browser_release_added"
   }
 ]

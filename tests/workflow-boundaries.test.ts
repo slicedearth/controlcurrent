@@ -2,30 +2,22 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 describe("publication workflow hardening", () => {
-  it("restores a separately audited toolchain before project installation", () => {
+  it("pins the standard runtime and package manager before locked installs", () => {
     for (const name of ["ci", "pages", "source-review", "update-dry-run"]) {
       const workflow = readFileSync(`.github/workflows/${name}.yml`, "utf8");
-      expect(workflow).not.toContain("npm install --global");
-      expect(workflow).not.toContain("cache: npm");
+      expect(workflow).toContain("node-version-file: .nvmrc");
       expect(workflow).toContain("package-manager-cache: false");
-      expect(workflow.indexOf("run: node tools/bootstrap-npm.ts")).toBeLessThan(
+      expect(workflow).toContain("persist-credentials: false");
+      expect(workflow).not.toContain("bootstrap-npm");
+      expect(workflow.indexOf("run: npm install --global npm@12.2.3")).toBeLessThan(
         workflow.indexOf("run: npm ci")
       );
+      expect(workflow).toContain('run: test "$(npm --version)" = "12.2.3"');
     }
-    expect(readFileSync(".nvmrc", "utf8").trim()).toBe("24");
+    expect(readFileSync(".nvmrc", "utf8").trim()).toBe("26.15.1");
     const guidance = readFileSync("docs/dependency-policy.md", "utf8");
-    expect(guidance).toContain("outside the application");
-    expect(guidance).toContain("does not use runner npm for reconstruction");
-    expect(guidance).toContain("installation, audit or signature verification");
-    expect(guidance).toContain("node, npm and yarn with `--version`");
-    expect(guidance).toContain("disabling package-manager caching does not disable these probes");
-    expect(guidance).toContain("not enforced by `packageManager` alone");
-    expect(
-      readFileSync(".github/workflows/ci.yml", "utf8").match(/run: node tools\/bootstrap-npm.ts/gu)
-    ).toHaveLength(2);
-    expect(readFileSync(".github/workflows/source-review.yml", "utf8")).toContain(
-      "if: always() && steps.toolchain.outcome == 'success'"
-    );
+    expect(guidance).toContain("does not audit npm's own bundled dependencies");
+    expect(readFileSync(".github/workflows/ci.yml", "utf8")).toContain("run: npm audit signatures");
   });
 
   it("gates both publication paths and rechecks the exact build commit after environment approval", () => {
@@ -43,7 +35,7 @@ describe("publication workflow hardening", () => {
     const deploy = workflow.split("\n  deploy:\n")[1] ?? "";
     expect(deploy).toContain("ref: ${{ needs.build.outputs.release_sha }}");
     expect(deploy).toContain("RELEASE_SHA: ${{ needs.build.outputs.release_sha }}");
-    expect(deploy).toContain("sparse-checkout: tools/publication-gate.ts");
+    expect(deploy).toContain("tools/publication-gate.ts\n            .nvmrc");
     expect(deploy).toContain("package-manager-cache: false");
     expect(deploy).not.toMatch(/npm (?:ci|install|run)/u);
     expect(deploy.indexOf("Recheck current release")).toBeLessThan(
@@ -55,11 +47,13 @@ describe("publication workflow hardening", () => {
 
   it("keeps paired security actions on the same reviewed immutable revision", () => {
     const workflow = readFileSync(".github/workflows/codeql.yml", "utf8");
-    for (const action of ["init", "analyze"]) {
-      expect(workflow).toContain(
-        `github/codeql-action/${action}@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3`
-      );
-    }
+    const pins = [
+      ...workflow.matchAll(
+        /github\/codeql-action\/(?:init|analyze)@([a-f0-9]{40}) # (v\d+\.\d+\.\d+)/gu
+      )
+    ];
+    expect(pins).toHaveLength(2);
+    expect(pins[0]?.slice(1)).toEqual(pins[1]?.slice(1));
   });
 });
 

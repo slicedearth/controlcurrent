@@ -39,7 +39,7 @@ const boundedHttpsUrl = z
       }
     },
     {
-      message: "Source URLs must use HTTPS without embedded credentials."
+      error: "Source URLs must use HTTPS without embedded credentials."
     }
   );
 const boundedMdnUrl = boundedHttpsUrl.refine(
@@ -48,7 +48,7 @@ const boundedMdnUrl = boundedHttpsUrl.refine(
     return url.hostname === "developer.mozilla.org" && url.port === "";
   },
   {
-    message: "MDN source URLs must use the developer.mozilla.org host."
+    error: "MDN source URLs must use the developer.mozilla.org host."
   }
 );
 
@@ -1110,7 +1110,7 @@ const attestationCertificateUrlSchema = z
       );
     },
     {
-      message:
+      error:
         "Attestation certificate URLs must use HTTPS without credentials, query strings, or fragments."
     }
   );

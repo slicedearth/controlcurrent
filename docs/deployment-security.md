@@ -89,17 +89,13 @@ the current CI workflow, not proof that hosted execution has succeeded. Local
 workflow edits do not change the deployed workflow until reviewed publication;
 no dispatch or deployment is required to test this contract locally.
 
-Node 24 remains the hosted compatibility line. Every dependency-installing job
-first restores the reviewed CLI and separately locked runtime graph through
-`node tools/bootstrap-npm.ts`, without using runner npm for reconstruction,
-installation, audit or signature verification, or executing upstream bundled
-modules. The pinned `setup-node` action still probes available node, npm and
-yarn with `--version` inside the trusted action/runner boundary.
-It audits and verifies that graph before activating PATH. Pre-bootstrap npm
-caching is disabled and failed restoration cannot fall back to runner npm.
-The guard-only deployment job needs Node but neither npm installation nor
-dependency caching. See the dependency policy for bootstrap trust assumptions;
-a clean application audit alone does not audit the toolchain.
+Node is pinned in `.nvmrc`. Dependency-installing jobs install the exact upstream
+npm version in `package.json`, check its version, and then use the application
+lockfile. Application audits and signature checks remain required. npm's own
+bundled dependencies are part of the trusted tool distribution and are not
+covered by the application audit. See the dependency policy for that boundary.
+Package-manager caching remains disabled. The guard-only deployment job installs
+no package manager or project dependencies.
 
 ### Organisation-specific origin review
 
@@ -232,8 +228,7 @@ domain-level decision.
 Before a deployment commit:
 
 ```sh
-node tools/bootstrap-npm.ts
-# Apply the printed PATH export before the commands below.
+npm install --global npm@12.2.3
 npm ci
 npm run verify
 npm audit --omit=dev --audit-level=low
