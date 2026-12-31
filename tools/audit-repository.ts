@@ -7,11 +7,13 @@ import {
   ALLOWED_PUBLIC_SCHEMA_FILES,
   ALLOWED_SYNTHETIC_EXAMPLE_FILES,
   auditCiWorkflow,
+  auditDependencyMergeWorkflow,
   auditPagesWorkflow,
   auditPublicJson,
   auditPublicJsonTotal,
   auditRepositoryPaths,
   auditSourceUpdateWorkflow,
+  auditSourceRefreshWorkflow,
   auditWorkflow
 } from "../src/repository-audit";
 
@@ -57,6 +59,8 @@ for (const file of workflowFiles) {
   if (file === ".github/workflows/ci.yml") auditCiWorkflow(contents);
   if (file === ".github/workflows/pages.yml") auditPagesWorkflow(contents);
   if (file === ".github/workflows/update-dry-run.yml") auditSourceUpdateWorkflow(contents);
+  if (file === ".github/workflows/dependabot-merge.yml") auditDependencyMergeWorkflow(contents);
+  if (file === ".github/workflows/source-review.yml") auditSourceRefreshWorkflow(contents);
 }
 
 console.log(

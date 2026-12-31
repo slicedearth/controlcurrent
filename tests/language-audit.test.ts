@@ -37,15 +37,15 @@ afterEach(() => {
 });
 
 describe("Australian-English repository audit", () => {
-  it("excludes only the reviewed generated locks, not nearby authored manifests", () => {
+  it("excludes only the reviewed generated lock, not nearby authored manifests", () => {
     const { write, stage, audit } = fixture();
-    for (const file of ["package-lock.json", "tools/npm-toolchain/package-lock.json"]) {
+    for (const file of ["package-lock.json"]) {
       write(file, JSON.stringify({ dependency: `npm-${upstreamSpelling}-package-bin` }));
       stage(file);
     }
     expect(audit().status).toBe(0);
-    write("tools/npm-toolchain/package.json", JSON.stringify({ description: upstreamSpelling }));
-    expect(audit().stderr).toContain("tools/npm-toolchain/package.json:1:");
+    write("tools/example/package.json", JSON.stringify({ description: upstreamSpelling }));
+    expect(audit().stderr).toContain("tools/example/package.json:1:");
     write("tools/other/package-lock.json", JSON.stringify({ description: upstreamSpelling }));
     expect(audit().stderr).toContain("tools/other/package-lock.json:1:");
   });

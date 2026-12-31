@@ -6,14 +6,14 @@
   "description": "Security-control compatibility planning from attributed browser support data",
   "license": "MIT",
   "author": "slicedearth",
-  "packageManager": "npm@12.2.0",
+  "packageManager": "npm@12.2.3",
   "engines": {
-    "node": "^24.15.0 || >=26.0.0",
-    "npm": "12.2.0"
+    "node": "^24.19.0 || >=26.0.0",
+    "npm": "12.2.3"
   },
   "scripts": {
     "dev": "astro dev",
-    "generate": "tsx tools/generate.ts",
+    "generate": "tsx tools/generate.ts && prettier --write data/selected-bcd.json data/change-events.json data/source-history.json",
     "generate:check": "tsx tools/generate.ts --check",
     "schemas:generate": "tsx tools/generate-json-schemas.ts",
     "schemas:check": "tsx tools/generate-json-schemas.ts --check",
@@ -35,38 +35,45 @@
     "audit:repository": "tsx tools/audit-repository.ts",
     "audit:public": "tsx tools/audit-public.ts",
     "audit:language": "tsx tools/audit-language.ts",
-    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run check && npm test && npm run audit:repository && npm run build && npm run audit:public && npm run audit:language"
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run check && npm test && npm run audit:repository && npm run build && npm run audit:public && npm run audit:language",
+    "source:update": "tsx tools/refresh-sources.ts"
   },
   "dependencies": {
-    "@mdn/browser-compat-data": "8.1.5",
-    "@sigstore/bundle": "5.0.0",
+    "@mdn/browser-compat-data": "8.1.14",
+    "@sigstore/bundle": "5.0.1",
     "@sigstore/protobuf-specs": "0.5.2",
-    "@sigstore/tuf": "5.0.0",
-    "@sigstore/verify": "4.1.2",
-    "parse5": "8.0.1",
-    "web-features": "3.42.0",
-    "zod": "4.6.5"
+    "@sigstore/tuf": "5.0.2",
+    "@sigstore/verify": "4.1.5",
+    "parse5": "8.1.1",
+    "web-features": "3.51.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
-    "@astrojs/sitemap": "3.7.4",
-    "@axe-core/playwright": "4.13.0",
+    "@astrojs/check": "0.9.12",
+    "@astrojs/sitemap": "3.7.8",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.64.0",
-    "@types/node": "24.19.2",
-    "@vitest/coverage-v8": "5.0.3",
-    "astro": "7.3.8",
-    "eslint": "10.12.0",
-    "prettier": "3.9.10",
-    "prettier-plugin-astro": "1.1.1",
-    "tsx": "4.23.15",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@vitest/coverage-v8": "5.1.2",
+    "astro": "7.5.6",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "tsx": "4.23.18",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.71.1",
-    "vitest": "5.0.3"
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
     "fsevents@2.3.2": false,
     "fsevents@2.3.3": false
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   }
 }

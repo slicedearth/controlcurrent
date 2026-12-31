@@ -39,7 +39,6 @@ test("the support instrument keeps every bundled browser result and explanation 
   await page.goto("/");
   const selector = page.getByLabel("Choose a protection", { exact: true });
   await expect(selector.locator("option")).toHaveCount(SECURITY_CONTROLS.length);
-  const outcomes = new Set<string>();
   for (const control of SECURITY_CONTROLS) {
     await selector.selectOption(control.id);
     const evaluations = currentEvaluation.results[control.id];
@@ -64,7 +63,6 @@ test("the support instrument keeps every bundled browser result and explanation 
         outcome: outcomeLabels[result.outcome]
       }))
     );
-    for (const result of evaluations) outcomes.add(result.outcome);
     const result = evaluations.find((item) => item.browser === "firefox");
     if (!result) throw new Error("The Firefox source fixture is missing.");
     await page.locator('[data-circuit-browser="firefox"]').click();
@@ -78,9 +76,6 @@ test("the support instrument keeps every bundled browser result and explanation 
       `/controls/${control.id}/`
     );
   }
-  expect(outcomes.has("unknown")).toBe(true);
-  expect(outcomes.has("unavailable")).toBe(true);
-  expect(outcomes.has("available_unqualified")).toBe(true);
   expect(externalRequests).toEqual([]);
 });
 

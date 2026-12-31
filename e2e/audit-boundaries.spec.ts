@@ -560,21 +560,32 @@ test("file-drop input stays local and never executes supplied markup @workflow",
   expect(external).toEqual([]);
 });
 
-test("planning shows exact bundled timestamps and local source age beside both forms @workflow", async ({
-  page
-}) => {
-  await page.clock.setFixedTime(new Date("2026-10-10T12:00:00.000Z"));
-  for (const path of ["/planner/", "/minimums/"]) {
-    await page.goto(path);
-    const context = page.locator(".source-context");
-    await expect(context).toHaveCount(1);
-    await expect(context.locator("time")).toHaveAttribute(
-      "datetime",
-      selectedSnapshot.bcdTimestamp
+for (const [name, days, expected] of [
+  ["seven days after publication", 7, "Package age on this device: 7 days."],
+  [
+    "a clock before publication",
+    -1,
+    "Package timestamp is ahead of this device's clock; age unavailable."
+  ]
+] as const) {
+  test(`planning shows exact source identity and age with ${name} @workflow`, async ({ page }) => {
+    await page.clock.setFixedTime(
+      new Date(Date.parse(selectedSnapshot.bcdTimestamp) + days * 86_400_000)
     );
-    await expect(context).toContainText(`BCD ${selectedSnapshot.bcdVersion}`);
-    await expect(context).toContainText(`Web feature data ${selectedSnapshot.webFeaturesVersion}`);
-    await expect(context).toContainText("Package age on this device:");
-    await expect(context).toContainText("may omit later releases or corrections");
-  }
-});
+    for (const path of ["/planner/", "/minimums/"]) {
+      await page.goto(path);
+      const context = page.locator(".source-context");
+      await expect(context).toHaveCount(1);
+      await expect(context.locator("time")).toHaveAttribute(
+        "datetime",
+        selectedSnapshot.bcdTimestamp
+      );
+      await expect(context).toContainText(`BCD ${selectedSnapshot.bcdVersion}`);
+      await expect(context).toContainText(
+        `Web feature data ${selectedSnapshot.webFeaturesVersion}`
+      );
+      await expect(context).toContainText(expected);
+      await expect(context).toContainText("may omit later releases or corrections");
+    }
+  });
+}

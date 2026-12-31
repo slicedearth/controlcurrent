@@ -11,8 +11,7 @@ export default defineConfig({
         "src/**/*.ts",
         "tools/publication-gate.ts",
         "tools/private-output.ts",
-        "tools/collector-network.ts",
-        "tools/toolchain-activation.ts"
+        "tools/collector-network.ts"
       ],
       // DOM controllers were previously inline Astro scripts. Their real-browser
       // coverage remains separate from this Node-only unit denominator.

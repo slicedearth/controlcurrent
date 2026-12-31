@@ -103,6 +103,19 @@
       "pathCount": 42,
       "schemaFingerprint": "40f79e0b62093f8aec75a0f6e647bccdc51576157c45ceae6fd12d92d2f6b585",
       "webFeaturesVersion": "3.42.0"
+    },
+    {
+      "associatedEventCount": 54,
+      "baselineAssociationCount": 34,
+      "bcdTimestamp": "2026-12-17T13:17:50.108Z",
+      "bcdVersion": "8.1.14",
+      "browserCount": 9,
+      "catalogueVersion": "2.3.0",
+      "controlCount": 36,
+      "id": "84db18674c74464f1951cd49",
+      "pathCount": 42,
+      "schemaFingerprint": "1ae3d1fe98e541b114f96a7152df1c7ba397f3bfc6d650b3edf9340d506466a2",
+      "webFeaturesVersion": "3.51.0"
     }
   ],
   "schemaVersion": 1

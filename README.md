@@ -139,8 +139,8 @@ boundary.
 
 The current selected dataset is generated from:
 
-- `@mdn/browser-compat-data` 8.1.5;
-- `web-features` 3.42.0; and
+- the exact `@mdn/browser-compat-data` release in `package.json`;
+- the exact `web-features` release in `package.json`; and
 - exact Web Platform Tests suite paths pinned to revision
   `af38980d2fcd74af19a226f5f651051cc15940ed`.
 
@@ -157,13 +157,12 @@ third-party notices for attribution and licence details.
 
 Requirements:
 
-- Node.js 24.15 or a compatible later supported release;
-- the reviewed npm 12.2.0 runtime reconstructed from its separate lock; and
+- the Node.js release pinned in `.nvmrc`;
+- npm 12.2.3, as pinned in `package.json`; and
 - dependencies installed from the committed lockfile.
 
 ```bash
-node tools/bootstrap-npm.ts
-# Apply the PATH export printed after a successful bootstrap.
+npm install --global npm@12.2.3
 npm ci
 npm run dev
 ```
@@ -175,12 +174,11 @@ npm run build
 npm run preview
 ```
 
-The bootstrap downloads only reviewed registry archives and checks integrity,
-the toolchain audit and registry signatures before activation. It does not
-modify global npm or execute the upstream bundled dependencies. Ordinary tests
-remain fixture-only; bootstrap and signature checks require registry access.
-See [dependency policy](docs/dependency-policy.md) for the separate runtime lock
-and host trust assumptions.
+CI installs the pinned upstream package manager, then checks the locked application
+with dependency audits and registry signature verification. Ordinary tests use
+local fixtures; installation and registry checks need network access. The
+[dependency policy](docs/dependency-policy.md) explains the build-tool trust
+boundary and automatic update setup.
 
 ## Verification
 
@@ -218,10 +216,17 @@ remain outside the public repository. Read
 [authorised collection](docs/authorised-collection.md) and
 [deployment security](docs/deployment-security.md) first.
 
-The manually triggered source-update dry run installs candidate browser-data
-packages only into temporary workflow storage with lifecycle scripts disabled.
-It publishes a bounded semantic preview to the workflow summary, but does not
-edit the lockfile, selected data, source history, repository or deployment.
+## Maintenance
+
+Weekly Dependabot groups keep routine package and action updates together. The
+optional auto-merge workflow admits verified compatible updates only after the
+current PR checks pass. Major upgrades and trust changes remain reviewable.
+
+The weekly browser-source refresh prepares a PR with regenerated compatibility
+data, change events and source history. It runs verification before proposing
+the update. The manual source-update preview remains available without changing
+the repository. See [dependency policy](docs/dependency-policy.md) for the app,
+required checks, dry run and opt-in switch. Deployment approval stays separate.
 
 ## Hosting
 
@@ -230,8 +235,7 @@ runtime secret, server or database. Changes to `main` deploy only after the
 complete CI and CodeQL workflows succeed for the exact current `main` commit.
 Both automatic and manual publication recheck that commit immediately before
 deployment. The [dependency policy](docs/dependency-policy.md) records the
-reviewed, separately locked package-manager reconstruction and its trust
-assumptions. Complete checks on the corrected revision and eventual exact-main
+standard pinned package manager and its trust assumptions. Complete checks on the corrected revision and eventual exact-main
 release remain required; a clean application dependency audit or verified
 signatures do not prove that build-tool code is benign or vulnerability-free.
 

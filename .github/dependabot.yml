@@ -5,11 +5,17 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: "20:00"
+      time: "05:00"
       timezone: Australia/Melbourne
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 6
+    versioning-strategy: increase
     groups:
-      development-tooling:
+      production-minor-and-patch:
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
+      development-minor-and-patch:
         dependency-type: development
         update-types:
           - minor
@@ -21,32 +27,21 @@ updates:
       - dependency-name: "@types/node"
         update-types:
           - version-update:semver-major
-  - package-ecosystem: npm
-    directory: /tools/npm-toolchain
-    versioning-strategy: lockfile-only
-    schedule:
-      interval: weekly
-      day: monday
-      time: "20:00"
-      timezone: Australia/Melbourne
-    open-pull-requests-limit: 2
-    groups:
-      package-manager-runtime:
-        update-types:
-          - minor
-          - patch
-    ignore:
-      - dependency-name: "*"
-        update-types:
-          - version-update:semver-major
+      # The source refresh also regenerates the selected data and its history.
+      - dependency-name: "@mdn/browser-compat-data"
+      - dependency-name: web-features
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
-      time: "20:00"
+      interval: weekly
+      day: monday
+      time: "05:00"
       timezone: Australia/Melbourne
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 4
     groups:
-      codeql-action:
+      actions-minor-and-patch:
         patterns:
-          - "github/codeql-action/*"
+          - "*"
+        update-types:
+          - minor
+          - patch

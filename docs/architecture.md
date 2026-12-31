@@ -66,11 +66,11 @@ independent modules. This extracts the complete controllers without introducing
 a framework or changing opt-in persistence.
 
 The unit coverage denominator includes model modules, the publication gate,
-collector transport, private-output handling and toolchain activation. DOM
+collector transport and private-output handling. DOM
 controllers retain real-browser validation separately, as they did when embedded
-in Astro. CLI dispatch and bootstrap reconstruction remain outside the measured
-unit denominator; subprocess and archive tests are separate evidence for those
-paths. Thresholds are unchanged.
+in Astro. CLI dispatch and maintenance workflow tools remain outside the measured
+unit denominator; their focused process and policy tests are separate evidence.
+Thresholds are unchanged.
 
 ## Source selection
 

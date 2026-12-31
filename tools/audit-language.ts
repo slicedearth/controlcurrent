@@ -10,7 +10,6 @@ const excludedFiles = new Set([
   "data/wpt-snapshot.json",
   "package-lock.json",
   // Generated third-party package identifiers must retain their upstream spelling.
-  "tools/npm-toolchain/package-lock.json",
   "src/styles/global.css",
   "tools/audit-language.ts"
 ]);
