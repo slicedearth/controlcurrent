@@ -14,7 +14,9 @@ const manifest = JSON.parse(readFileSync("package.json", "utf8")) as {
 };
 const names = ["@mdn/browser-compat-data", "web-features"];
 const packages = names.map((name) => {
-  const version: unknown = JSON.parse(run("npm", ["view", name, "dist-tags.latest", "--json"]));
+  const response: unknown = JSON.parse(run("npm", ["view", name, "dist-tags.latest", "--json"]));
+  const version: unknown =
+    Array.isArray(response) && response.length === 1 ? response[0] : response;
   if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/u.test(version))
     throw new Error("Source release is not a stable exact version.");
   return { name, version };
